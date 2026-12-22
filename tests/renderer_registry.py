@@ -1,12 +1,12 @@
-from src.structivize.renderers.biology import *
-from src.structivize.renderers.business import *
-from src.structivize.renderers.charts import *
-from src.structivize.renderers.chemistry import *
-from src.structivize.renderers.culture import *
-from src.structivize.renderers.datastructure import *
-from src.structivize.renderers.drawing import *
-from src.structivize.renderers.electronics import *
-from src.structivize.renderers.modeling import *
+from structivize.renderers.biology import *
+from structivize.renderers.business import *
+from structivize.renderers.charts import *
+from structivize.renderers.chemistry import *
+from structivize.renderers.culture import *
+from structivize.renderers.datastructure import *
+from structivize.renderers.drawing import *
+from structivize.renderers.electronics import *
+from structivize.renderers.modeling import *
 
 RENDERER_REGISTRY = [
     # {

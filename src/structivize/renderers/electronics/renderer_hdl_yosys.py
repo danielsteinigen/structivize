@@ -178,7 +178,9 @@ class RendererHdlYosys(Renderer):
         self._execute_process(commands=command)
         if "port_directions" in load_text(f"{self.filepath_image}.json"):
             self._conv_netlist2svg(f"{self.filepath_image}.json", f"{self.filepath_image}")
-            self._svg_save(self.filepath_image, cropping=False)
+            # cropped to the drawing: a long port name reaches beyond the page of netlistsvg and would be cut off
+            # the background of the theme has to cover that wider area as well
+            self._svg_save(self.filepath_image, cropping=True, background=self.tool_config.get("bg_color", "#FFFFFF"))
 
     def _get_entity_name(self, verilog: bool = False):
         searchword = "entity" if not verilog else "module"
@@ -200,19 +202,19 @@ class RendererHdlYosys(Renderer):
 
     def statistics(self) -> StatisticResponse:
         gate_map = {  # '$add': '', '$mul': '', '$eq': '', '$sub': '', '$mod': 'Modulo', '$gt': '',
-            "$mux": "Multiplexer",
-            "$not": "Negation Gates",
-            "$xor": "XOR Gates",
+            "$mux": "multiplexers",
+            "$not": "NOT gates",
+            "$xor": "XOR gates",
             "$or": "OR gates",
             "$and": "AND gates",
-            "$dff": "Flip-Flops",
-            "$adff": "Flip-Flops",
+            "$dff": "flip-flops",
+            "$adff": "flip-flops",
             "$logic_and": "AND gates",
             "$logic_or": "OR gates",
             "$logic_xor": "XOR gates",
-            "$logic_not": "Negation gates",
-            "$_NOT_": "Negation Gates",
-            "$_XOR_": "XOR Gates",
+            "$logic_not": "NOT gates",
+            "$_NOT_": "NOT gates",
+            "$_XOR_": "XOR gates",
             "$_OR_": "OR gates",
             "$_AND_": "AND gates",
         }
@@ -237,7 +239,7 @@ class RendererHdlYosys(Renderer):
                         for gate, cnt in module_stat["num_cells_by_type"].items():
                             if gate in gate_map:
                                 gate_ = gate_map[gate]
-                                counts[gate_] = cnt
+                                counts[gate_] += cnt  # several cell types map to one component
                         return StatisticResponse(node_types=[NodeType(type=name, count=count) for name, count in counts.items()])
                     except json.JSONDecodeError as e:
                         return StatisticResponse()

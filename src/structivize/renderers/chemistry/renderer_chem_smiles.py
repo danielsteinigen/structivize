@@ -15,7 +15,11 @@ class RendererChemSmiles(Renderer):
     }
 
     def verify_code(self):
-        return self._is_single_line()
+        # one SMILES string without whitespace that RDKit can parse into a molecule with at least one atom
+        if not self._is_single_line() or any(char.isspace() for char in self._code):
+            return False
+        mol = Chem.MolFromSmiles(self._code)
+        return mol is not None and mol.GetNumAtoms() > 0
 
     # def _render_rdkit(self):
     #     mol = Chem.MolFromSmiles(self._code)

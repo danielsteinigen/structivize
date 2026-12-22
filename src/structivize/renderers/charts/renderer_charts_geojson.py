@@ -9,7 +9,7 @@ from ...renderer import Renderer
 @Renderer.register("charts_geojson")
 class RendererChartsGeojson(Renderer):
     DEFAULT_TOOL_CONFIGS = {
-        "geopandas": {},
+        "geopandas": {"facecolor": "#1f77b4", "edgecolor": "none", "linewidth": 0.5, "background": "white"},
         "geoplot": {},
     }
     FILE_EXT = "json"
@@ -20,9 +20,16 @@ class RendererChartsGeojson(Renderer):
 
     def _render_geopandas(self):
         gdf = gpd.read_file(self._filepath_code)
-        ax = gdf.plot()
+        config = self.tool_config
+        ax = gdf.plot(
+            facecolor=config.get("facecolor", "#1f77b4"),
+            edgecolor=config.get("edgecolor", "none"),
+            linewidth=config.get("linewidth", 0.5),
+        )
         ax.set_axis_off()
-        plt.savefig(f"{self.filepath_image}.png", dpi=300, bbox_inches="tight")
+        background = config.get("background", "white")
+        ax.figure.set_facecolor(background)
+        plt.savefig(f"{self.filepath_image}.png", dpi=300, bbox_inches="tight", facecolor=background)
         plt.close()
         self._png_save(self.filepath_image)
 

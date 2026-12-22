@@ -19,6 +19,10 @@ dev = [
     "pytest>=8.4.1",
 ]
 
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
 [project.urls]
 Homepage = "https://github.com/danielsteinigen/structivize"
 Documentation = "https://github.com/danielsteinigen/structivize#readme"
@@ -34,6 +38,7 @@ biology = [
     "forgi>=2.2.3",
     "ViennaRNA>=2.7.0",
     "SBMLDiagrams>=1.4.2",
+    "ipython<9",  # SBMLDiagrams imports IPython.core.display.display, removed in IPython 9
     "sbmlnetwork>=0.5.5",
     "weblogo>=3.7.12",
     "logomaker>=0.8.6",
@@ -56,7 +61,7 @@ chemistry = [
     "rdkit>=2025.3.5",
 ]
 culture = [
-    "chess>=1.11.1",
+    "chess>=1.11.1,<2",
 ]
 datastructure = [
     "graphviz>=0.20.3",
@@ -79,17 +84,21 @@ electronics = [
 ]
 modeling = [
     "sismic>=1.6.8",
-    "netron>=8.5.3",
     "netron-export @ git+https://github.com/raphael-prevost/netron-export@v0.2.6",
     "keras>=3.11.3",
     "tensorflow-cpu>=2.20.0",
     "PyQt5>=5.15.11",
+]
+dataset = [
+    "pandas>=2.2",
+    "pyarrow>=17",
 ]
 all = [
     "biopython>=1.85",
     "forgi>=2.2.3",
     "ViennaRNA>=2.7.0",
     "SBMLDiagrams>=1.4.2",
+    "ipython<9",  # SBMLDiagrams imports IPython.core.display.display, removed in IPython 9
     "sbmlnetwork>=0.5.5",
     "weblogo>=3.7.12",
     "logomaker>=0.8.6",
@@ -104,7 +113,7 @@ all = [
     "geoplot>=0.5.1",
     "osmnx>=2.0.6",
     "rdkit>=2025.3.5",
-    "chess>=1.11.1",
+    "chess>=1.11.1,<2",
     "graphviz>=0.20.3",
     "pydot>=3.0.2",
     "rdflib>=7.1.4",
@@ -119,7 +128,6 @@ all = [
     "cirq>=1.4.1",
     "cirq-core[contrib]>=1.4.1",
     "sismic>=1.6.8",
-    "netron>=8.5.3",
     "netron-export @ git+https://github.com/raphael-prevost/netron-export@v0.2.6",
     "keras>=3.11.3",
     "tensorflow-cpu>=2.20.0",

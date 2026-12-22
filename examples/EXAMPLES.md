@@ -71,8 +71,8 @@ Domains covered by the Dataset with image categories and the corresponding [FRLs
       <td><img src="images/biology/bio_vienna_forgi.png" width="360" /></td>
       <td>
         <details><summary>Code</summary><pre style="width: 100%; max-height: 220px; font-family: monospace; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow: auto; margin: 0;"><code>&gt;synthetic_gene
-      ATGCGTACGTTGACGTTAGCGTACGTAGCTAGCTAGCGT
-      (((.....(((...))).....(((...))).....)))</code></pre></details>
+ATGCGTACGTTGACGTTAGCGTACGTAGCTAGCTAGCGT
+(((.....(((...))).....(((...))).....)))</code></pre></details>
       </td>
     </tr>
     <tr>
@@ -80,20 +80,23 @@ Domains covered by the Dataset with image categories and the corresponding [FRLs
       <td><img src="images/biology/bio_fasta_logomaker.png" width="360" /></td>
       <td>
         <details><summary>Code</summary><pre style="width: 100%; max-height: 220px; font-family: monospace; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow: auto; margin: 0;"><code>&gt;CRISPR_TARGET_0001
-      GAGTCCGAGCAGAAGAAGAAG
-      &gt;CRISPR_TARGET_0002
-      TGGCTCGTACGATCGAGGTTG
-      &gt;CRISPR_TARGET_0003
-      CTTCTTCTTCTGCTCGGACTC
-      &gt;CRISPR_TARGET_0004
-      CAACCTCGATCGTACGAGCCA</code></pre></details>
+GAGTCCGAGCAGAAGAAGAAG
+&gt;CRISPR_TARGET_0002
+TGGCTCGTACGATCGAGGTTG
+&gt;CRISPR_TARGET_0003
+CTTCTTCTTCTGCTCGGACTC
+&gt;CRISPR_TARGET_0004
+CAACCTCGATCGTACGAGCCA</code></pre></details>
       </td>
     </tr>
     <tr>
       <td>Phylogenetic tree<br>FRL: Newick</td>
       <td><img src="images/biology/sample_bio_newick_biopython.png" width="360" /></td>
       <td>
-        <details><summary>Code</summary><pre style="width: 100%; max-height: 220px; font-family: monospace; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow: auto; margin: 0;"><code>((Theropoda:150,(Sauropodomorpha:135,((Stegosauria:100,Ankylosauria:95):80,(Ceratopsia:90,Hadrosauridae:85):75):70):120):160,((Pterosauria:200,((Crocodylomorpha:180,Ornithischia:140):110):100):170,((Ichthyosauria:250,Plesiosauria:245):220,Testudines:210):200):180):250;</code></pre></details>
+        <details><summary>Code</summary><pre style="width: 100%; max-height: 220px; font-family: monospace; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow: auto; margin: 0;"><code>((Theropoda:150,(Sauropodomorpha:135,((Stegosauria:100,Ankylosauria:95):80,
+(Ceratopsia:90,Hadrosauridae:85):75):70):120):160,((Pterosauria:200,
+((Crocodylomorpha:180,Ornithischia:140):110):100):170,((Ichthyosauria:250,
+Plesiosauria:245):220,Testudines:210):200):180):250;</code></pre></details>
       </td>
     </tr>
     <tr>
@@ -101,10 +104,10 @@ Domains covered by the Dataset with image categories and the corresponding [FRLs
       <td><img src="images/electronics/sample_circuit_spice_netlistsvg.png" width="360" /></td>
       <td>
         <details><summary>Code</summary><pre style="width: 100%; max-height: 220px; font-family: monospace; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow: auto; margin: 0;"><code>* Bandpass Filter
-      Vin 1 0 AC 1
-      C1 1 2 0.0001m
-      L1 2 3 1
-      R1 3 0 100</code></pre></details>
+Vin 1 0 AC 1
+C1 1 2 0.0001m
+L1 2 3 1
+R1 3 0 100</code></pre></details>
       </td>
     </tr>
     <tr>
@@ -112,18 +115,18 @@ Domains covered by the Dataset with image categories and the corresponding [FRLs
       <td><img src="images/electronics/sample_hdl_verilog_yosys.png" width="360" /></td>
       <td>
         <details><summary>Code</summary><pre style="width: 100%; max-height: 220px; font-family: monospace; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow: auto; margin: 0;"><code>module up_counter_4bit(
-      input clk,
-      input rst,
-      input en,
-      output reg [3:0] count
-    );
-      always @(posedge clk) begin
-        if (rst)
-          count <= 4'b0000;
-        else if (en)
-          count <= count + 1;
-      end
-    endmodule</code></pre></details>
+  input clk,
+  input rst,
+  input en,
+  output reg [3:0] count
+);
+  always @(posedge clk) begin
+    if (rst)
+      count <= 4'b0000;
+    else if (en)
+      count <= count + 1;
+  end
+endmodule</code></pre></details>
       </td>
     </tr>
     <tr>
@@ -131,13 +134,13 @@ Domains covered by the Dataset with image categories and the corresponding [FRLs
       <td><img src="images/electronics/sample_quantum_qasm_2_qiskit.png" width="360" /></td>
       <td>
         <details><summary>Code</summary><pre style="width: 100%; max-height: 220px; font-family: monospace; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow: auto; margin: 0;"><code>OPENQASM 2.0;
-      include "qelib1.inc";
-      qreg q[2];
-      creg c[2];
-      h q[0];
-      cx q[0],q[1];
-      measure q[0] -> c[0];
-      measure q[1] -> c[1];</code></pre></details>
+include "qelib1.inc";
+qreg q[2];
+creg c[2];
+h q[0];
+cx q[0],q[1];
+measure q[0] -> c[0];
+measure q[1] -> c[1];</code></pre></details>
       </td>
     </tr>
     <tr>
@@ -152,13 +155,13 @@ Domains covered by the Dataset with image categories and the corresponding [FRLs
       <td><img src="images/culture/sample_music_abc_lilypond.png" width="360" /></td>
       <td>
         <details><summary>Code</summary><pre style="width: 100%; max-height: 220px; font-family: monospace; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow: auto; margin: 0;"><code>X:1
-      T:12 Bar Blues in C
-      M:4/4
-      L:1/4
-      K:C
-      | C E G A | C E G A | C E G A | C E G A |
-      | F A C D | F A C D | C E G A | C E G A |
-      | G B D E | F A C D | C E G A | G B D E |</code></pre></details>
+T:12 Bar Blues in C
+M:4/4
+L:1/4
+K:C
+| C E G A | C E G A | C E G A | C E G A |
+| F A C D | F A C D | C E G A | C E G A |
+| G B D E | F A C D | C E G A | G B D E |</code></pre></details>
       </td>
     </tr>
     <tr>
@@ -173,16 +176,16 @@ Domains covered by the Dataset with image categories and the corresponding [FRLs
       <td><img src="images/modeling/sample_mermaid_activity_mermaid.png" width="360" /></td>
       <td>
         <details><summary>Code</summary><pre style="width: 100%; max-height: 220px; font-family: monospace; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow: auto; margin: 0;"><code>flowchart TD
-      A[Receive Customer Order] --> B[Check Inventory]
-      B -->|In Stock| C[Process Payment]
-      B -->|Out of Stock| D[Notify Customer &amp; Backorder]
-      D --> E[Wait for Inventory]
-      E --> B
-      C --> F{Payment Successful?}
-      F -->|Yes| G[Prepare Order for Shipping]
-      F -->|No| H[Notify Customer of Payment Failure]
-      G --> I[Ship Order]
-      I --> J[Order Complete]</code></pre></details>
+  A[Receive Customer Order] --> B[Check Inventory]
+  B -->|In Stock| C[Process Payment]
+  B -->|Out of Stock| D[Notify Customer &amp; Backorder]
+  D --> E[Wait for Inventory]
+  E --> B
+  C --> F{Payment Successful?}
+  F -->|Yes| G[Prepare Order for Shipping]
+  F -->|No| H[Notify Customer of Payment Failure]
+  G --> I[Ship Order]
+  I --> J[Order Complete]</code></pre></details>
       </td>
     </tr>
     <tr>
@@ -190,32 +193,32 @@ Domains covered by the Dataset with image categories and the corresponding [FRLs
       <td><img src="images/datastructure/sample_db_dbml_dbml_renderer.png" width="360" /></td>
       <td>
         <details><summary>Code</summary><pre style="width: 100%; max-height: 220px; font-family: monospace; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow: auto; margin: 0;"><code>Table SensorType {
-      id int [pk, increment]
-      name varchar(100)
-      unit varchar(50)
-      description varchar(255)
-    }
-    Table Location {
-      id int [pk, increment]
-      name varchar(100)
-      latitude decimal(9,6)
-      longitude decimal(9,6)
-      description varchar(255)
-    }
-    Table Sensor {
-      id int [pk, increment]
-      sensor_type_id int [ref: &gt; SensorType.id]
-      location_id int [ref: &gt; Location.id]
-      serial_number varchar(100)
-      install_date date
-      status varchar(50)
-    }
-    Table Measurement {
-      id int [pk, increment]
-      sensor_id int [ref: &gt; Sensor.id]
-      measured_at datetime
-      value decimal(12,4)
-    }</code></pre></details>
+  id int [pk, increment]
+  name varchar(100)
+  unit varchar(50)
+  description varchar(255)
+}
+Table Location {
+  id int [pk, increment]
+  name varchar(100)
+  latitude decimal(9,6)
+  longitude decimal(9,6)
+  description varchar(255)
+}
+Table Sensor {
+  id int [pk, increment]
+  sensor_type_id int [ref: &gt; SensorType.id]
+  location_id int [ref: &gt; Location.id]
+  serial_number varchar(100)
+  install_date date
+  status varchar(50)
+}
+Table Measurement {
+  id int [pk, increment]
+  sensor_id int [ref: &gt; Sensor.id]
+  measured_at datetime
+  value decimal(12,4)
+}</code></pre></details>
       </td>
     </tr>
     <tr>
@@ -223,31 +226,31 @@ Domains covered by the Dataset with image categories and the corresponding [FRLs
       <td><img src="images/modeling/sample_plantuml_class.png" width="360" /></td>
       <td>
         <details><summary>Code</summary><pre style="width: 100%; max-height: 220px; font-family: monospace; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow: auto; margin: 0;"><code>@startuml class_44_4_1
-    class Patient {
-      +patientId: String
-      +name: String
-      +dateOfBirth: Date
-    }
-    class Doctor {
-      +doctorId: String
-      +name: String
-      +specialty: String
-    }
-    class Appointment {
-      +appointmentId: String
-      +date: Date
-      +time: String
-    }
-    class Prescription {
-      +prescriptionId: String
-      +medication: String
-      +dosage: String
-      +instructions: String
-    }
-    Patient "1" -- "0..*" Appointment : books >
-    Appointment "1" -- "1" Doctor : with >
-    Appointment "1" *-- "0..*" Prescription : results in >
-    @enduml</code></pre></details>
+class Patient {
+  +patientId: String
+  +name: String
+  +dateOfBirth: Date
+}
+class Doctor {
+  +doctorId: String
+  +name: String
+  +specialty: String
+}
+class Appointment {
+  +appointmentId: String
+  +date: Date
+  +time: String
+}
+class Prescription {
+  +prescriptionId: String
+  +medication: String
+  +dosage: String
+  +instructions: String
+}
+Patient "1" -- "0..*" Appointment : books >
+Appointment "1" -- "1" Doctor : with >
+Appointment "1" *-- "0..*" Prescription : results in >
+@enduml</code></pre></details>
       </td>
     </tr>
     <tr>
@@ -255,17 +258,17 @@ Domains covered by the Dataset with image categories and the corresponding [FRLs
       <td><img src="images/modeling/sample_plantuml_sequence.png" width="360" /></td>
       <td>
         <details><summary>Code</summary><pre style="width: 100%; max-height: 220px; font-family: monospace; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow: auto; margin: 0;"><code>@startuml sequence_602_4_1
-      skinparam dpi 300
-      actor Ecologist
-      participant SensorDevice
-      participant MonitoringSystem
-      participant DataRepository
-      SensorDevice -> MonitoringSystem: detectChange(event)
-      MonitoringSystem -> DataRepository: storeEvent(event)
-      DataRepository --> MonitoringSystem: eventStored(confirmation)
-      MonitoringSystem -> Ecologist: sendAlert(event)
-      Ecologist --> MonitoringSystem: acknowledgeAlert()
-      @enduml</code></pre></details>
+skinparam dpi 300
+actor Ecologist
+participant SensorDevice
+participant MonitoringSystem
+participant DataRepository
+SensorDevice -> MonitoringSystem: detectChange(event)
+MonitoringSystem -> DataRepository: storeEvent(event)
+DataRepository --> MonitoringSystem: eventStored(confirmation)
+MonitoringSystem -> Ecologist: sendAlert(event)
+Ecologist --> MonitoringSystem: acknowledgeAlert()
+@enduml</code></pre></details>
       </td>
     </tr>
     <tr>
@@ -273,32 +276,32 @@ Domains covered by the Dataset with image categories and the corresponding [FRLs
       <td><img src="images/modeling/sample_mermaid_mindmap_mermaid.png" width="360" /></td>
       <td>
         <details><summary>Code</summary><pre style="width: 100%; max-height: 220px; font-family: monospace; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow: auto; margin: 0;"><code>mindmap
-  root((Sustainable Ecosystems))
-    Ecosystem Components
-      Producers
-      Consumers
-      Decomposers
-      Abiotic Factors
-    Biodiversity
-      Genetic Diversity
-      Species Diversity
-      Ecosystem Diversity
-      Importance of Biodiversity
-    Human Impact
-      Pollution
-      Habitat Destruction
-      Overexploitation
-      Climate Change
-    Conservation Strategies
-      Protected Areas
-      Restoration Ecology
-      Legislation &amp; Policy
-      Community Involvement
-    Sustainable Practices
-      Renewable Energy
-      Sustainable Agriculture
-      Waste Reduction
-      Water Conservation</code></pre></details>
+root((Sustainable Ecosystems))
+  Ecosystem Components
+    Producers
+    Consumers
+    Decomposers
+    Abiotic Factors
+  Biodiversity
+    Genetic Diversity
+    Species Diversity
+    Ecosystem Diversity
+    Importance of Biodiversity
+  Human Impact
+    Pollution
+    Habitat Destruction
+    Overexploitation
+    Climate Change
+  Conservation Strategies
+    Protected Areas
+    Restoration Ecology
+    Legislation &amp; Policy
+    Community Involvement
+  Sustainable Practices
+    Renewable Energy
+    Sustainable Agriculture
+    Waste Reduction
+    Water Conservation</code></pre></details>
       </td>
     </tr>
     <tr>
@@ -361,20 +364,20 @@ package "Healthcare Management System" {
       <td><img src="images/modeling/sample_mermaid_gantt_mermaid.png" width="360" /></td>
       <td>
         <details><summary>Code</summary><pre style="width: 100%; max-height: 220px; font-family: monospace; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow: auto; margin: 0;"><code>gantt
-      title Resource Allocation Software Implementation Schedule
-      dateFormat  YYYY-MM-DD
-      section Planning
-      Requirements Gathering      :done,    req, 2024-07-01, 7d
-      Process Mapping             :done,    map, after req, 4d
-      section Design
-      System Design               :active,  des, after map, 6d
-      Resource Plan Development   :         rpd, after des, 5d
-      section Implementation
-      Software Development        :         dev, after rpd, 10d
-      User Training               :         train, after dev, 4d
-      section Testing &amp; Launch
-      System Testing              :         test, after dev, 5d
-      Go-Live                     :         golive, after test, 2d</code></pre></details>
+  title Resource Allocation Software Implementation Schedule
+  dateFormat  YYYY-MM-DD
+  section Planning
+  Requirements Gathering      :done,    req, 2024-07-01, 7d
+  Process Mapping             :done,    map, after req, 4d
+  section Design
+  System Design               :active,  des, after map, 6d
+  Resource Plan Development   :         rpd, after des, 5d
+  section Implementation
+  Software Development        :         dev, after rpd, 10d
+  User Training               :         train, after dev, 4d
+  section Testing &amp; Launch
+  System Testing              :         test, after dev, 5d
+  Go-Live                     :         golive, after test, 2d</code></pre></details>
       </td>
     </tr>
     <tr>
@@ -382,16 +385,16 @@ package "Healthcare Management System" {
       <td><img src="images/datastructure/sample_kg_rdf_ttl_graphviz.png" width="360" /></td>
       <td>
         <details><summary>Code</summary><pre style="width: 100%; max-height: 220px; font-family: monospace; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow: auto; margin: 0;"><code>@prefix ex: &lt;http://example.org/ecology#&gt; .
-    @prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
-    @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
-    ex:Species a rdfs:Class .
-    ex:Habitat a rdfs:Class .
-    ex:livesIn a rdf:Property ;
-      rdfs:domain ex:Species ;
-      rdfs:range ex:Habitat .
-    ex:isEndangered a rdf:Property ;
-      rdfs:domain ex:Species ;
-      rdfs:range rdf:boolean .</code></pre></details>
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+ex:Species a rdfs:Class .
+ex:Habitat a rdfs:Class .
+ex:livesIn a rdf:Property ;
+  rdfs:domain ex:Species ;
+  rdfs:range ex:Habitat .
+ex:isEndangered a rdf:Property ;
+  rdfs:domain ex:Species ;
+  rdfs:range rdf:boolean .</code></pre></details>
       </td>
     </tr>
     <tr>
@@ -634,388 +637,388 @@ package "Healthcare Management System" {
       <td><img src="images/modeling/sample_nn_keras_keras.png" width="360" /></td>
       <td>
         <details><summary>Code</summary><pre style="width: 100%; max-height: 220px; font-family: monospace; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow: auto; margin: 0;"><code>{
-      "module": "keras.src",
-      "class_name": "Sequential",
+  "module": "keras.src",
+  "class_name": "Sequential",
+  "config": {
+    "name": "sequential",
+    "trainable": true,
+    "dtype": {
+      "module": "keras",
+      "class_name": "DTypePolicy",
       "config": {
-        "name": "sequential",
-        "trainable": true,
-        "dtype": {
-          "module": "keras",
-          "class_name": "DTypePolicy",
-          "config": {
-            "name": "float32"
-          },
-          "registered_name": null
-        },
-        "layers": [
-          {
-            "module": "keras.layers",
-            "class_name": "InputLayer",
-            "config": {
-              "batch_shape": [
-                null,
-                28,
-                28,
-                1
-              ],
-              "dtype": "float32",
-              "sparse": false,
-              "ragged": false,
-              "name": "input_layer"
-            },
-            "registered_name": null
-          },
-          {
-            "module": "keras.layers",
-            "class_name": "Conv2D",
-            "config": {
-              "name": "conv2d",
-              "trainable": true,
-              "dtype": {
-                "module": "keras",
-                "class_name": "DTypePolicy",
-                "config": {
-                  "name": "float32"
-                },
-                "registered_name": null
-              },
-              "filters": 32,
-              "kernel_size": [
-                3,
-                3
-              ],
-              "strides": [
-                1,
-                1
-              ],
-              "padding": "valid",
-              "data_format": "channels_last",
-              "dilation_rate": [
-                1,
-                1
-              ],
-              "groups": 1,
-              "activation": "relu",
-              "use_bias": true,
-              "kernel_initializer": {
-                "module": "keras.initializers",
-                "class_name": "GlorotUniform",
-                "config": {
-                  "seed": null
-                },
-                "registered_name": null
-              },
-              "bias_initializer": {
-                "module": "keras.initializers",
-                "class_name": "Zeros",
-                "config": {},
-                "registered_name": null
-              },
-              "kernel_regularizer": null,
-              "bias_regularizer": null,
-              "activity_regularizer": null,
-              "kernel_constraint": null,
-              "bias_constraint": null
-            },
-            "registered_name": null,
-            "build_config": {
-              "input_shape": [
-                null,
-                28,
-                28,
-                1
-              ]
-            }
-          },
-          {
-            "module": "keras.layers",
-            "class_name": "MaxPooling2D",
-            "config": {
-              "name": "max_pooling2d",
-              "trainable": true,
-              "dtype": {
-                "module": "keras",
-                "class_name": "DTypePolicy",
-                "config": {
-                  "name": "float32"
-                },
-                "registered_name": null
-              },
-              "pool_size": [
-                2,
-                2
-              ],
-              "padding": "valid",
-              "strides": [
-                2,
-                2
-              ],
-              "data_format": "channels_last"
-            },
-            "registered_name": null
-          },
-          {
-            "module": "keras.layers",
-            "class_name": "Dropout",
-            "config": {
-              "name": "dropout",
-              "trainable": true,
-              "dtype": {
-                "module": "keras",
-                "class_name": "DTypePolicy",
-                "config": {
-                  "name": "float32"
-                },
-                "registered_name": null
-              },
-              "rate": 0.25,
-              "seed": null,
-              "noise_shape": null
-            },
-            "registered_name": null
-          },
-          {
-            "module": "keras.layers",
-            "class_name": "Conv2D",
-            "config": {
-              "name": "conv2d_1",
-              "trainable": true,
-              "dtype": {
-                "module": "keras",
-                "class_name": "DTypePolicy",
-                "config": {
-                  "name": "float32"
-                },
-                "registered_name": null
-              },
-              "filters": 64,
-              "kernel_size": [
-                3,
-                3
-              ],
-              "strides": [
-                1,
-                1
-              ],
-              "padding": "valid",
-              "data_format": "channels_last",
-              "dilation_rate": [
-                1,
-                1
-              ],
-              "groups": 1,
-              "activation": "relu",
-              "use_bias": true,
-              "kernel_initializer": {
-                "module": "keras.initializers",
-                "class_name": "GlorotUniform",
-                "config": {
-                  "seed": null
-                },
-                "registered_name": null
-              },
-              "bias_initializer": {
-                "module": "keras.initializers",
-                "class_name": "Zeros",
-                "config": {},
-                "registered_name": null
-              },
-              "kernel_regularizer": null,
-              "bias_regularizer": null,
-              "activity_regularizer": null,
-              "kernel_constraint": null,
-              "bias_constraint": null
-            },
-            "registered_name": null,
-            "build_config": {
-              "input_shape": [
-                null,
-                13,
-                13,
-                32
-              ]
-            }
-          },
-          {
-            "module": "keras.layers",
-            "class_name": "MaxPooling2D",
-            "config": {
-              "name": "max_pooling2d_1",
-              "trainable": true,
-              "dtype": {
-                "module": "keras",
-                "class_name": "DTypePolicy",
-                "config": {
-                  "name": "float32"
-                },
-                "registered_name": null
-              },
-              "pool_size": [
-                2,
-                2
-              ],
-              "padding": "valid",
-              "strides": [
-                2,
-                2
-              ],
-              "data_format": "channels_last"
-            },
-            "registered_name": null
-          },
-          {
-            "module": "keras.layers",
-            "class_name": "Dropout",
-            "config": {
-              "name": "dropout_1",
-              "trainable": true,
-              "dtype": {
-                "module": "keras",
-                "class_name": "DTypePolicy",
-                "config": {
-                  "name": "float32"
-                },
-                "registered_name": null
-              },
-              "rate": 0.25,
-              "seed": null,
-              "noise_shape": null
-            },
-            "registered_name": null
-          },
-          {
-            "module": "keras.layers",
-            "class_name": "Flatten",
-            "config": {
-              "name": "flatten",
-              "trainable": true,
-              "dtype": {
-                "module": "keras",
-                "class_name": "DTypePolicy",
-                "config": {
-                  "name": "float32"
-                },
-                "registered_name": null
-              },
-              "data_format": "channels_last"
-            },
-            "registered_name": null,
-            "build_config": {
-              "input_shape": [
-                null,
-                5,
-                5,
-                64
-              ]
-            }
-          },
-          {
-            "module": "keras.layers",
-            "class_name": "Dense",
-            "config": {
-              "name": "dense",
-              "trainable": true,
-              "dtype": {
-                "module": "keras",
-                "class_name": "DTypePolicy",
-                "config": {
-                  "name": "float32"
-                },
-                "registered_name": null
-              },
-              "units": 256,
-              "activation": "relu",
-              "use_bias": true,
-              "kernel_initializer": {
-                "module": "keras.initializers",
-                "class_name": "GlorotUniform",
-                "config": {
-                  "seed": null
-                },
-                "registered_name": null
-              },
-              "bias_initializer": {
-                "module": "keras.initializers",
-                "class_name": "Zeros",
-                "config": {},
-                "registered_name": null
-              },
-              "kernel_regularizer": null,
-              "bias_regularizer": null,
-              "activity_regularizer": null,
-              "kernel_constraint": null,
-              "bias_constraint": null
-            },
-            "registered_name": null,
-            "build_config": {
-              "input_shape": [
-                null,
-                1600
-              ]
-            }
-          },
-          {
-            "module": "keras.layers",
-            "class_name": "Dense",
-            "config": {
-              "name": "dense_1",
-              "trainable": true,
-              "dtype": {
-                "module": "keras",
-                "class_name": "DTypePolicy",
-                "config": {
-                  "name": "float32"
-                },
-                "registered_name": null
-              },
-              "units": 10,
-              "activation": "softmax",
-              "use_bias": true,
-              "kernel_initializer": {
-                "module": "keras.initializers",
-                "class_name": "GlorotUniform",
-                "config": {
-                  "seed": null
-                },
-                "registered_name": null
-              },
-              "bias_initializer": {
-                "module": "keras.initializers",
-                "class_name": "Zeros",
-                "config": {},
-                "registered_name": null
-              },
-              "kernel_regularizer": null,
-              "bias_regularizer": null,
-              "kernel_constraint": null,
-              "bias_constraint": null
-            },
-            "registered_name": null,
-            "build_config": {
-              "input_shape": [
-                null,
-                256
-              ]
-            }
-          }
-        ],
-        "build_input_shape": [
-          null,
-          28,
-          28,
-          1
-        ]
+        "name": "float32"
       },
-      "registered_name": null,
-      "build_config": {
-        "input_shape": [
-          null,
-          28,
-          28,
-          1
-        ]
+      "registered_name": null
+    },
+    "layers": [
+      {
+        "module": "keras.layers",
+        "class_name": "InputLayer",
+        "config": {
+          "batch_shape": [
+            null,
+            28,
+            28,
+            1
+          ],
+          "dtype": "float32",
+          "sparse": false,
+          "ragged": false,
+          "name": "input_layer"
+        },
+        "registered_name": null
+      },
+      {
+        "module": "keras.layers",
+        "class_name": "Conv2D",
+        "config": {
+          "name": "conv2d",
+          "trainable": true,
+          "dtype": {
+            "module": "keras",
+            "class_name": "DTypePolicy",
+            "config": {
+              "name": "float32"
+            },
+            "registered_name": null
+          },
+          "filters": 32,
+          "kernel_size": [
+            3,
+            3
+          ],
+          "strides": [
+            1,
+            1
+          ],
+          "padding": "valid",
+          "data_format": "channels_last",
+          "dilation_rate": [
+            1,
+            1
+          ],
+          "groups": 1,
+          "activation": "relu",
+          "use_bias": true,
+          "kernel_initializer": {
+            "module": "keras.initializers",
+            "class_name": "GlorotUniform",
+            "config": {
+              "seed": null
+            },
+            "registered_name": null
+          },
+          "bias_initializer": {
+            "module": "keras.initializers",
+            "class_name": "Zeros",
+            "config": {},
+            "registered_name": null
+          },
+          "kernel_regularizer": null,
+          "bias_regularizer": null,
+          "activity_regularizer": null,
+          "kernel_constraint": null,
+          "bias_constraint": null
+        },
+        "registered_name": null,
+        "build_config": {
+          "input_shape": [
+            null,
+            28,
+            28,
+            1
+          ]
+        }
+      },
+      {
+        "module": "keras.layers",
+        "class_name": "MaxPooling2D",
+        "config": {
+          "name": "max_pooling2d",
+          "trainable": true,
+          "dtype": {
+            "module": "keras",
+            "class_name": "DTypePolicy",
+            "config": {
+              "name": "float32"
+            },
+            "registered_name": null
+          },
+          "pool_size": [
+            2,
+            2
+          ],
+          "padding": "valid",
+          "strides": [
+            2,
+            2
+          ],
+          "data_format": "channels_last"
+        },
+        "registered_name": null
+      },
+      {
+        "module": "keras.layers",
+        "class_name": "Dropout",
+        "config": {
+          "name": "dropout",
+          "trainable": true,
+          "dtype": {
+            "module": "keras",
+            "class_name": "DTypePolicy",
+            "config": {
+              "name": "float32"
+            },
+            "registered_name": null
+          },
+          "rate": 0.25,
+          "seed": null,
+          "noise_shape": null
+        },
+        "registered_name": null
+      },
+      {
+        "module": "keras.layers",
+        "class_name": "Conv2D",
+        "config": {
+          "name": "conv2d_1",
+          "trainable": true,
+          "dtype": {
+            "module": "keras",
+            "class_name": "DTypePolicy",
+            "config": {
+              "name": "float32"
+            },
+            "registered_name": null
+          },
+          "filters": 64,
+          "kernel_size": [
+            3,
+            3
+          ],
+          "strides": [
+            1,
+            1
+          ],
+          "padding": "valid",
+          "data_format": "channels_last",
+          "dilation_rate": [
+            1,
+            1
+          ],
+          "groups": 1,
+          "activation": "relu",
+          "use_bias": true,
+          "kernel_initializer": {
+            "module": "keras.initializers",
+            "class_name": "GlorotUniform",
+            "config": {
+              "seed": null
+            },
+            "registered_name": null
+          },
+          "bias_initializer": {
+            "module": "keras.initializers",
+            "class_name": "Zeros",
+            "config": {},
+            "registered_name": null
+          },
+          "kernel_regularizer": null,
+          "bias_regularizer": null,
+          "activity_regularizer": null,
+          "kernel_constraint": null,
+          "bias_constraint": null
+        },
+        "registered_name": null,
+        "build_config": {
+          "input_shape": [
+            null,
+            13,
+            13,
+            32
+          ]
+        }
+      },
+      {
+        "module": "keras.layers",
+        "class_name": "MaxPooling2D",
+        "config": {
+          "name": "max_pooling2d_1",
+          "trainable": true,
+          "dtype": {
+            "module": "keras",
+            "class_name": "DTypePolicy",
+            "config": {
+              "name": "float32"
+            },
+            "registered_name": null
+          },
+          "pool_size": [
+            2,
+            2
+          ],
+          "padding": "valid",
+          "strides": [
+            2,
+            2
+          ],
+          "data_format": "channels_last"
+        },
+        "registered_name": null
+      },
+      {
+        "module": "keras.layers",
+        "class_name": "Dropout",
+        "config": {
+          "name": "dropout_1",
+          "trainable": true,
+          "dtype": {
+            "module": "keras",
+            "class_name": "DTypePolicy",
+            "config": {
+              "name": "float32"
+            },
+            "registered_name": null
+          },
+          "rate": 0.25,
+          "seed": null,
+          "noise_shape": null
+        },
+        "registered_name": null
+      },
+      {
+        "module": "keras.layers",
+        "class_name": "Flatten",
+        "config": {
+          "name": "flatten",
+          "trainable": true,
+          "dtype": {
+            "module": "keras",
+            "class_name": "DTypePolicy",
+            "config": {
+              "name": "float32"
+            },
+            "registered_name": null
+          },
+          "data_format": "channels_last"
+        },
+        "registered_name": null,
+        "build_config": {
+          "input_shape": [
+            null,
+            5,
+            5,
+            64
+          ]
+        }
+      },
+      {
+        "module": "keras.layers",
+        "class_name": "Dense",
+        "config": {
+          "name": "dense",
+          "trainable": true,
+          "dtype": {
+            "module": "keras",
+            "class_name": "DTypePolicy",
+            "config": {
+              "name": "float32"
+            },
+            "registered_name": null
+          },
+          "units": 256,
+          "activation": "relu",
+          "use_bias": true,
+          "kernel_initializer": {
+            "module": "keras.initializers",
+            "class_name": "GlorotUniform",
+            "config": {
+              "seed": null
+            },
+            "registered_name": null
+          },
+          "bias_initializer": {
+            "module": "keras.initializers",
+            "class_name": "Zeros",
+            "config": {},
+            "registered_name": null
+          },
+          "kernel_regularizer": null,
+          "bias_regularizer": null,
+          "activity_regularizer": null,
+          "kernel_constraint": null,
+          "bias_constraint": null
+        },
+        "registered_name": null,
+        "build_config": {
+          "input_shape": [
+            null,
+            1600
+          ]
+        }
+      },
+      {
+        "module": "keras.layers",
+        "class_name": "Dense",
+        "config": {
+          "name": "dense_1",
+          "trainable": true,
+          "dtype": {
+            "module": "keras",
+            "class_name": "DTypePolicy",
+            "config": {
+              "name": "float32"
+            },
+            "registered_name": null
+          },
+          "units": 10,
+          "activation": "softmax",
+          "use_bias": true,
+          "kernel_initializer": {
+            "module": "keras.initializers",
+            "class_name": "GlorotUniform",
+            "config": {
+              "seed": null
+            },
+            "registered_name": null
+          },
+          "bias_initializer": {
+            "module": "keras.initializers",
+            "class_name": "Zeros",
+            "config": {},
+            "registered_name": null
+          },
+          "kernel_regularizer": null,
+          "bias_regularizer": null,
+          "kernel_constraint": null,
+          "bias_constraint": null
+        },
+        "registered_name": null,
+        "build_config": {
+          "input_shape": [
+            null,
+            256
+          ]
+        }
       }
-    }</code></pre></details>
+    ],
+    "build_input_shape": [
+      null,
+      28,
+      28,
+      1
+    ]
+  },
+  "registered_name": null,
+  "build_config": {
+    "input_shape": [
+      null,
+      28,
+      28,
+      1
+    ]
+  }
+}</code></pre></details>
       </td>
     </tr>
     <tr>
@@ -1023,25 +1026,25 @@ package "Healthcare Management System" {
       <td><img src="images/charts/sample_charts_geojson_geopandas.png" width="360" /></td>
       <td>
         <details><summary>Code</summary><pre style="width: 100%; max-height: 220px; font-family: monospace; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow: auto; margin: 0;"><code>{ "type": "MultiPolygon", "coordinates": [ [ [ [ 7.194591, 53.245022 ], 
-      [ 7.197472, 53.216624 ], 
-      [ 7.198506, 53.200578 ], 
-      [ 7.195405, 53.184998 ], 
-      [ 7.188584, 53.167789 ], 
-      [ 7.174425, 53.145775 ], 
-      [ 7.171944, 53.137714 ], 
-      [ 7.172668, 53.125751 ], 
-      [ 7.176492, 53.119394 ], 
-      [ 7.181349, 53.114175 ], 
-      [ 7.18507, 53.105442 ], 
-      [ 7.194372, 53.033844 ], 
-      [ 7.192821, 52.998006 ], 
-      [ 7.183623, 52.966122 ], 
-      [ 7.161919, 52.932636 ], 
-      [ 7.079857, 52.854424 ], 
-      [ 7.072151, 52.841317 ], 
-      [ 7.061977, 52.824012 ], 
-      [ 7.053295, 52.790577 ], 
-      [ 7.043993, 52.682625 ] ] ] ] }
-      ...</code></pre></details>
+  [ 7.197472, 53.216624 ], 
+  [ 7.198506, 53.200578 ], 
+  [ 7.195405, 53.184998 ], 
+  [ 7.188584, 53.167789 ], 
+  [ 7.174425, 53.145775 ], 
+  [ 7.171944, 53.137714 ], 
+  [ 7.172668, 53.125751 ], 
+  [ 7.176492, 53.119394 ], 
+  [ 7.181349, 53.114175 ], 
+  [ 7.18507, 53.105442 ], 
+  [ 7.194372, 53.033844 ], 
+  [ 7.192821, 52.998006 ], 
+  [ 7.183623, 52.966122 ], 
+  [ 7.161919, 52.932636 ], 
+  [ 7.079857, 52.854424 ], 
+  [ 7.072151, 52.841317 ], 
+  [ 7.061977, 52.824012 ], 
+  [ 7.053295, 52.790577 ], 
+  [ 7.043993, 52.682625 ] ] ] ] }
+  ...</code></pre></details>
   </tbody>
 </table>

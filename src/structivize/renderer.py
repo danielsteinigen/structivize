@@ -29,6 +29,8 @@ class NodeType(BaseModel):
 class StatisticResponse(BaseModel):
     node_types: List[NodeType] = Field(default_factory=list)
     edges: Optional[List[dict]] = None
+    # optional renderer-specific breakdowns, e.g. {"instances_per_class": {"Person": 3}}
+    details: Optional[dict] = None
 
 
 class RenderResponse(BaseModel):
@@ -201,7 +203,7 @@ class Renderer(ABC):
                 if not self.__save_pdf:
                     remove_files(path, ["pdf"])
 
-    def _svg_save(self, path: str, svg_code: str = None, cropping: bool = True):
+    def _svg_save(self, path: str, svg_code: str = None, cropping: bool = True, background: str = None):
         svg_path = f"{path}.svg"
         if svg_code is not None:
             with open(svg_path, "w") as f:
@@ -227,6 +229,7 @@ class Renderer(ABC):
                     f"--export-width={self._max_width}",
                     f"--export-background-opacity={'0' if self._image_transparent else '1'}",
                 ]
+                + ([f"--export-background={background}"] if background else [])
                 # inkscape --query-width --query-height svg_path
                 # commands=["inkscape", svg_path, "--export-type=png", f"--export-filename={path}.png", "--export-dpi=300"] , "--export-background=red", f"--export-height={self._max_height}"
             )

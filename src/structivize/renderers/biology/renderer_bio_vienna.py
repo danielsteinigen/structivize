@@ -60,12 +60,30 @@ class RendererBioVienna(Renderer):
             and "A" in self._code.splitlines()[0]
         ):
             self._code = self._code[1:]
-        if ">" not in self._code.splitlines()[0] and len(self._code.splitlines()) <= 2:
+        # name of the structure as given in the code (drawn as title); a technical header is added if there is none
+        self._name = None
+        if self._code and self._code.splitlines()[0].startswith(">"):
+            self._name = self._code.splitlines()[0][1:].strip() or None
+        if self._code and ">" not in self._code.splitlines()[0] and len(self._code.splitlines()) <= 2:
             self._code = ">abc\n" + self._code.strip()
 
+    _SEQUENCE = re.compile(r"^[ACGUTNRYKMSWBDHVacgutnrykmswbdhv]+$")
+    _STRUCTURE = re.compile(r"^[().]+$")
+
     def verify_code(self):
-        return len(self._code.splitlines()) <= 10
-        # TODO: sequence+brackets same length + check if only single sequence/dot-bracket - only the first will be rendered -> partly done
+        """Exactly one record: header, sequence and a balanced dot-bracket structure of the same length."""
+        lines = [line.strip() for line in self._code.splitlines()]
+        if len(lines) != 3 or not lines[0].startswith(">"):
+            return False
+        sequence, structure = lines[1], lines[2]
+        if not self._SEQUENCE.match(sequence) or not self._STRUCTURE.match(structure) or len(sequence) != len(structure):
+            return False
+        depth = 0
+        for char in structure:
+            depth += {"(": 1, ")": -1}.get(char, 0)
+            if depth < 0:
+                return False
+        return depth == 0
 
     def _render_varna(self):
         # https://varna.lisn.upsaclay.fr/index.php?lang=en&page=command&css=varna
@@ -80,8 +98,12 @@ class RendererBioVienna(Renderer):
                 self._filepath_code,
                 "-o",
                 f"{self.filepath_image}.png",
+                "-title",
+                self._name or "",
                 "-titleSize",
-                "0",
+                str(self.tool_config.get("title_size", 14)) if self._name and self.tool_config.get("show_title", True) else "0",
+                "-titleColor",
+                self.tool_config.get("color_base_name", "") or "#000000",
                 "-resolution",
                 "2.0",
                 "-zoom",
@@ -154,10 +176,25 @@ class RendererBioVienna(Renderer):
             text_kwargs=txt_kwargs,
             lighten=self.tool_config.get("lighten", 0.7),
         )
+        self._restore_sequence_letters(plt.gca())
         # fvm.plot_rna(cg, text_kwargs={"fontweight": "black"}, lighten=0.7, backbone_kwargs={"linewidth": 2})
+        if self._name and self.tool_config.get("show_title", True):
+            plt.title(self._name, color=self.tool_config["label_color"], fontsize=self.tool_config["label_size"] + 2)
         plt.savefig(f"{self.filepath_image}.png")
         plt.close()
         self._png_save(self.filepath_image)
+
+    def _restore_sequence_letters(self, ax):
+        """forgi turns every T of the sequence into U when it loads the file. The drawing has to show the code as it
+        was written, so the letters are set back. plot_rna writes the nucleotides first, one label per position."""
+        lines = self._code.splitlines()
+        sequence = lines[1].strip() if len(lines) > 1 else ""
+        labels = ax.texts[: len(sequence)]
+        if len(labels) != len(sequence):
+            return
+        for letter, label in zip(sequence, labels):
+            if label.get_text() != letter and label.get_text().upper().replace("U", "T") == letter.upper():
+                label.set_text(letter)
 
     def _render_r2dt(self):
         # https://docs.r2dt.bio/en/latest/usage.html

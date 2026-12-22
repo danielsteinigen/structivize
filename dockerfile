@@ -21,7 +21,8 @@ RUN sed -i '/<\/policymap>/i \
 
 # Install uv (fast Python installer)
 RUN curl -LsSf https://astral.sh/uv/install.sh | sh
-ENV PATH="/root/.cargo/bin:$PATH"
+# the uv installer puts the binary into ~/.local/bin (older versions: ~/.cargo/bin)
+ENV PATH="/root/.local/bin:/root/.cargo/bin:$PATH"
 
 # Install Python 3.11 using uv
 RUN uv python install 3.11
@@ -61,7 +62,7 @@ RUN wget -q https://github.com/YosysHQ/oss-cad-suite-build/releases/download/202
 # Ditaa, KiCad, R2DT
 RUN wget -q https://sourceforge.net/projects/ditaa/files/ditaa/0.9/ditaa0_9.zip && \
     wget -q https://gitlab.com/kicad/libraries/kicad-symbols/-/archive/5.1.12/kicad-symbols-5.1.12.tar.gz && \
-    tar -xzf kicad-symbols-5.1.12.tar.gz && unzip ditaa0_9.zip && \
+    tar -xzf kicad-symbols-5.1.12.tar.gz && unzip ditaa0_9.zip -d ditaa && \
     curl -LO https://github.com/r2dt-bio/R2DT/releases/download/v2.0/cms.tar.gz && \
     tar -xzf cms.tar.gz
 
@@ -95,10 +96,22 @@ COPY . /workspace
 RUN uv venv --python 3.11
 RUN uv pip install --python /workspace/.venv/bin/python --upgrade pip
 RUN uv pip install --python /workspace/.venv/bin/python -e ".[all]"
-RUN /workspace/.venv/bin/plotly_get_chrome
+# Chrome for kaleido (plotly); -y: no interactive confirmation during the build
+RUN /workspace/.venv/bin/plotly_get_chrome -y
+# Chromium for netron_export (playwright). Without it the browser is downloaded on the first render of every container
+# and parallel renderings fail while several workers install it at once
+RUN /workspace/.venv/bin/playwright install --with-deps chromium
+# node tools (mmdc, netlistsvg, dbml-renderer, ...) on the PATH of non-login shells
+RUN ln -s /root/.nvm/versions/node/*/bin/* /usr/local/bin/ 2>/dev/null || true
+# mermaid-cli runs Chromium as root inside the container: needs --no-sandbox
+RUN echo '{"args":["--no-sandbox"]}' > /etc/puppeteer.json && rm -f /usr/local/bin/mmdc && \
+    printf '#!/bin/bash\nexec /root/.nvm/versions/node/*/bin/mmdc -p /etc/puppeteer.json "$@"\n' > /usr/local/bin/mmdc && \
+    chmod +x /usr/local/bin/mmdc
 
 ENV PATH=/workspace/.venv/bin:/tools_rendering/lilypond-2.24.4/bin:/tools_rendering/oss-cad-suite/bin:/tools_rendering/openbabel-openbabel-2-4-0/local/bin:/usr/local/texlive/2024/bin/x86_64-linux:$PATH
 
 WORKDIR /workspace
 
+# Run the container with `docker run --init ...`: the headless browsers and Java tools started by the renderers leave
+# zombie processes behind when the container has no init process.
 CMD ["bash"]

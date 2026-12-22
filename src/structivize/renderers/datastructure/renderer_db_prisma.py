@@ -15,6 +15,10 @@ class RendererDbPrisma(RendererDbDbml):
     }
     FILE_EXT = "prisma"
 
+    def verify_code(self):
+        # the input is a Prisma schema, the DBML check of the parent class does not apply
+        return self._code.strip() != ""
+
     def preprocess_code(self):
         pattern = r"(generator client\s*\{[^}]*\}|datasource db\s*\{[^}]*\}|generator dbml\s*\{[^}]*\})"
         cleaned_schema = re.sub(pattern, "", self._code, flags=re.DOTALL)

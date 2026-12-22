@@ -48,6 +48,10 @@ This script will install system packages, configure tools, and modify your envir
 make setup
 ```
 
+`make setup` can be run again after an interrupted or partial run: lines are added to `~/.bashrc` only once and repositories that are already cloned are kept. Open a new shell afterwards (or `source ~/.bashrc`) so that `TOOL_PATH` and the other variables are set.
+
+On Ubuntu 23.10 and newer, unprivileged user namespaces are restricted, and the headless Chromium that Mermaid CLI starts fails with a sandbox error. `make setup` detects this and writes a Puppeteer configuration that starts Chromium without its sandbox (`make puppeteer-config` does only this step). The Mermaid renderer uses the file named by the environment variable `MMDC_PUPPETEER_CONFIG`.
+
 ### Install structivize package only (not recommended)
 
 This will install the package with all additional Python libraries. Please note that many renderers require additional JavaScript or CLI-Tools, that are only installed when executing the Makefile (see above).
@@ -83,22 +87,22 @@ The image includes the system and rendering tool dependencies from the setup scr
 ### CLI
 Render a single file with a specific renderer:
 ```bash
-structivize --renderer bio_fasta --code examples/biology/bio_fasta/sample_bio_fasta.txt
+structivize --renderer bio_fasta --code examples/code/biology/bio_fasta/sample_bio_fasta.txt
 ```
 
 Choose output settings:
 ```bash
-structivize --renderer bio_fasta --code examples/biology/bio_fasta/sample_bio_fasta.txt --format png --output output/plc_example
+structivize --renderer bio_fasta --code examples/code/biology/bio_fasta/sample_bio_fasta.txt --format png --output output/plc_example
 ```
 
 Choose a specific tool (for renderers that offer multiple tools):
 ```bash
-structivize --renderer bio_fasta --code examples/biology/bio_fasta/sample_bio_fasta.txt --tool logomaker
+structivize --renderer bio_fasta --code examples/code/biology/bio_fasta/sample_bio_fasta.txt --tool logomaker
 ```
 
 Override tool settings (JSON values supported):
 ```bash
-structivize --renderer bio_fasta --code examples/biology/bio_fasta/sample_bio_fasta.txt \
+structivize --renderer bio_fasta --code examples/code/biology/bio_fasta/sample_bio_fasta.txt \
   --tool logomaker \
   --tool-config logomaker.color_scheme="classic" \
   --tool-config logomaker.show_spines=true
@@ -109,7 +113,7 @@ Import a renderer directly:
 ```python
 from structivize.renderers.biology.renderer_bio_fasta import RendererBioFasta
 
-renderer = RendererBioFasta(code_path="examples/biology/bio_fasta/sample_bio_fasta.txt")
+renderer = RendererBioFasta(code_path="examples/code/biology/bio_fasta/sample_bio_fasta.txt")
 result = renderer.render(tool="logomaker")
 print(result.success, result.path_image)
 ```
@@ -120,7 +124,7 @@ from structivize.renderer import Renderer
 
 renderer = Renderer.from_dict(
     renderer="bio_fasta",
-    code_path="examples/biology/bio_fasta/sample_bio_fasta.txt",
+    code_path="examples/code/biology/bio_fasta/sample_bio_fasta.txt",
     output_base_path="output/bio_fasta_example",
     output_format="png",
     tool_configs={"logomaker": {"color_scheme": "classic", "show_spines": True}},

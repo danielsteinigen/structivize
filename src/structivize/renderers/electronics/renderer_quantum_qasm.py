@@ -20,7 +20,13 @@ class RendererQuantumQasm2(RendererQuantumQcircuit):
     FILE_EXT = "qasm"
 
     def verify_code(self):
-        return len(self._code.splitlines()) < 40
+        if len(self._code.splitlines()) >= 40:
+            return False
+        try:
+            return len(qiskit.qasm2.loads(self._code).data) > 0
+        except Exception as error:
+            print(f"Invalid OpenQASM 2 program: {error}")
+            return False
 
     def preprocess_code(self):
         if "include" not in self._code.lower():
@@ -64,6 +70,14 @@ class RendererQuantumQasm2(RendererQuantumQcircuit):
             "reset": "resets",
         }
         counts = defaultdict(int)
+        try:
+            # count the operations of the parsed circuit: a gate applied to a whole register is drawn once per qubit
+            for gate, count in qiskit.qasm2.loads(self._code).count_ops().items():
+                if gate in gate_map:
+                    counts[gate_map[gate]] += count
+            return StatisticResponse(node_types=[NodeType(type=name, count=count) for name, count in counts.items()])
+        except Exception:
+            counts = defaultdict(int)
         lines = self._code.strip().splitlines()
         gate_pattern = re.compile(r"^\s*([a-z][a-z0-9_]*)\s")  # starts with gate name
         for line in lines:
